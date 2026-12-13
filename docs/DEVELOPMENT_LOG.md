@@ -29,3 +29,19 @@ All entries reflect verified work actually performed in the repository.
 - Created `.env.local` with `GEMINI_API_KEY` (strictly gitignored) and `.env.example` with a placeholder key (explicitly allowed via `!.env.example` in `.gitignore`).
 - Verified via `git status` and `git check-ignore` that `.env.local` is ignored and untracked.
 - Committed initial documentation and Next.js scaffold and pushed to `origin main`.
+
+### Milestone 3 — Core Data Types, Verified Emergency Registry & Server-Side Gemini API (`DONE`)
+- Checked installed `@google/genai` (`3.9.0`) TypeScript definitions and Next.js Route Handler docs before implementation.
+- Created `types/crisis.ts` with strong interfaces and enum tuples separating `userReportedFacts`, `aiExtractedObservations`, `aiInferences`, `unknownOrMissingInfo`, `locationStatus`, `recommendedActions`, and `safetyDisclaimer`.
+- Created `lib/verified-resources.ts` with 7 verified Indian official emergency helplines (`112`, `108`, `101`, `1078`, `1070`, `1098`, `181`) backed by `.gov.in` sources and deterministic `getVerifiedResourcesForIncident(category, urgencyLevel)` matching.
+- Created `lib/crisis-validation.ts` and `app/api/analyze/route.ts` (`POST` multipart handler) supporting text, image (<= 5 MB), audio (<= 10 MB), and `'en' | 'hi'` output language using `gemini-2.5-flash` with `responseMimeType: "application/json"`, strict `responseSchema`, prompt-injection delimiters, server-side response validation, 30s timeout handling, and clean HTTP error responses.
+- Verified TypeScript compilation via `npx tsc --noEmit` (exit code 0, zero errors).
+- Frontend UI page intentionally deferred to Milestone 4 (`PLANNED`).
+
+### Milestone 4 — Modular Emergency Intelligence Dashboard UI (`DONE`)
+- Created `lib/sample-scenarios.ts` with 6 labeled `SAMPLE SCENARIO` presets (Flood, Road Accident, Hindi Medical Emergency, Missing Person, Hindi Food Shortage, Public Safety Threat) that pre-fill the form for live `/api/analyze` execution.
+- Created `lib/ui-copy.ts` for consistent English (`en`) and Hindi (`hi`) UI labels.
+- Created modular UI components under `components/`:
+  - `Header.tsx`, `SampleScenarios.tsx`, `IntakePanel.tsx` (bilingual toggle, image upload <= 5 MB with preview, live `MediaRecorder` voice recording + audio upload <= 10 MB, loading & retry states), `AnalysisDashboard.tsx`, `EpistemicCards.tsx` (4-way fact/observation/inference/unknown separation), `ActionPlanner.tsx` (checkable priority-ordered checklist with safety warnings), `VerifiedResourcesPanel.tsx` (official `.gov.in` helplines), `ReportModalOrExport.tsx` (brief preview modal, clipboard copy, `.txt` download), and `CrisisBridgeApp.tsx` with persistent 112 safety disclaimer footer.
+- Wired `app/page.tsx` and updated `app/globals.css` for crisp light-mode slate/white/navy styling and print layout.
+- Verified TypeScript (`npx tsc --noEmit`) and ESLint (`npm run lint`) both passed with exit code 0 (0 errors, 0 warnings).

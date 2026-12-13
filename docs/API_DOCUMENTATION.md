@@ -5,9 +5,9 @@
 ## Endpoints
 
 ### `POST /api/analyze` (`DONE`)
-Accepts `multipart/form-data` containing unstructured crisis text and/or multimodal media (image screenshot, audio recording), runs server-side Google Gemini analysis (`@google/genai` using `gemini-2.5-flash` by default), validates the structured output on the server, and pairs it with deterministic official emergency contacts from `lib/verified-resources.ts`.
+Accepts `multipart/form-data` containing unstructured crisis text and/or multimodal media (image screenshot, audio recording), runs server-side Google Gemini analysis (`@google/genai` using `gemini-3.5-flash-lite` by default, configurable via `GEMINI_MODEL`), validates the structured output on the server, and pairs it with deterministic official emergency contacts from `lib/verified-resources.ts`.
 
-- **Runtime:** Node.js (`export const runtime = "nodejs"`)
+- **Runtime:** Node.js (default runtime under Next.js 16 Cache Components)
 - **Auth / Secrets:** Server-side only via `process.env.GEMINI_API_KEY` (never exposed to clients)
 - **Timeout:** 30 seconds (`AbortController` via `abortSignal`)
 

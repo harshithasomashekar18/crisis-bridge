@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ActionPlanner } from "@/components/ActionPlanner";
 import { EpistemicCards } from "@/components/EpistemicCards";
+import { LocationMapPanel } from "@/components/LocationMapPanel";
 import { ReportModalOrExport } from "@/components/ReportModalOrExport";
 import { VerifiedResourcesPanel } from "@/components/VerifiedResourcesPanel";
 import { UI_COPY } from "@/lib/ui-copy";
@@ -222,6 +223,9 @@ export function AnalysisDashboard({
           <span>{analysis.safetyDisclaimer}</span>
         </div>
       </section>
+
+      {/* Safety-Compliant Location & Map Intelligence */}
+      <LocationMapPanel locationStatus={analysis.locationStatus} />
 
       {/* 4-Card Epistemic Separation Grid */}
       <EpistemicCards analysis={analysis} />

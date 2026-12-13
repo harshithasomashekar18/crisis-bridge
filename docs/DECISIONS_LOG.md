@@ -45,3 +45,10 @@ Records key architectural, tooling, and product decisions with their rationale.
 - **Context:** `create-next-app` defaults `.gitignore` to `.env*`, which ignores `.env.example` as well as `.env.local`.
 - **Decision:** Keep `.env*` ignored in `.gitignore` and add an explicit `!.env.example` exception so safe template variables can be committed while real API keys in `.env.local` remain strictly untracked.
 - **Consequences:** Contributors get a clear template without risking secret exposure.
+
+### DEC-007: Zero-Key Text-Query Map Preview & Anti-GPS-Fabrication Guardrails
+- **Date:** 2026-12-13
+- **Status:** Accepted
+- **Context:** Crisis coordinators benefit from quick map context and hospital/police lookup links when a location is reported, but fabricating GPS coordinates, pins, or live responder tracking would violate `docs/AI_SAFETY_RULES.md`.
+- **Decision:** Add `components/LocationMapPanel.tsx` which only renders a zero-key map preview (`maps.google.com/maps?q=...&output=embed`) and external Google Maps / OpenStreetMap lookup links when `locationStatus.extractedLocation` is non-null, explicitly labeling unconfirmed locations as `"USER-REPORTED LOCATION (UNVERIFIED BY GPS)"` and displaying `"Location Unknown / Not Provided"` whenever no location was supplied.
+- **Consequences:** Useful spatial dispatch shortcuts with zero API keys and zero hallucinated coordinates.

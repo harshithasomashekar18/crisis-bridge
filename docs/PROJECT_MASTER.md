@@ -1,7 +1,7 @@
 # Project Master — LIFEBridge AI: Turning Real-World Crises into Action
 
 **Last Updated:** 2026-12-13  
-**Current Phase:** Milestone 2B — API Key Setup, Branding Update & First GitHub Push (`DONE`); Milestone 3 (`PLANNED`)
+**Current Phase:** Milestone 5 — Live End-to-End Verification (`DONE`); Production Build & Submission Prep (`PLANNED`)
 
 ## 1. Overview
 
@@ -24,8 +24,10 @@
 | Milestone 1 | Git init, `main` branch, GitHub remote, toolchain verification | **DONE** |
 | Milestone 2A | Mandatory `docs/` files, `README.md`, Next.js scaffold, `@google/genai` & `lucide-react` install | **DONE** |
 | Milestone 2B | LIFEBridge AI branding update, `.env.local` & `.env.example` setup, `.gitignore` verification, first GitHub push | **DONE** |
-| Milestone 3+ | Core schema, AI safety prompt contract, server API routes, triage UI | **PLANNED** |
-| Verification | Automated tests, accessibility checks, production build verification | **PLANNED** |
+| Milestone 3 | Core schema (`types/crisis.ts`), verified emergency registry, server-side Gemini API | **DONE** |
+| Milestone 4 | Modular LIFEBridge AI dashboard UI, sample scenarios, bilingual intake & export | **DONE** |
+| Milestone 5 | Live `next dev` verification (`en` flood + `hi` medical) & bug fixes (`BUG-001`, `BUG-002`) | **DONE** |
+| Verification & Build | Production build (`npm run build`), unit/validation tests, accessibility checks | **PLANNED** |
 | Deployment | Environment setup, Vercel/production deploy, submission checklist sign-off | **PLANNED** |
 
 ## 4. Non-Negotiable Constraints

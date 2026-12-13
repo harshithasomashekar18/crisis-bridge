@@ -22,9 +22,7 @@ import type {
   MediaInputType,
 } from "@/types/crisis";
 
-export const runtime = "nodejs";
-
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_TIMEOUT_MS = 30_000;
 
 function errorResponse(
@@ -182,19 +180,40 @@ export async function POST(request: Request) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
 
-  try {
-    const response = await ai.models.generateContent({
+  async function callGeminiWithTransientRetry() {
+    const requestParams = {
       model,
       contents: promptParts,
       config: {
-        systemInstruction: buildCrisisSystemInstruction(language),
+        systemInstruction: buildCrisisSystemInstruction(language!),
         responseMimeType: "application/json",
         responseSchema: CRISIS_RESPONSE_SCHEMA,
         temperature: 0.1,
         maxOutputTokens: 2048,
         abortSignal: controller.signal,
       },
-    });
+    };
+
+    try {
+      return await ai.models.generateContent(requestParams);
+    } catch (err) {
+      // Retry once on transient 503 high-demand errors if request has not timed out.
+      if (
+        err instanceof ApiError &&
+        err.status === 503 &&
+        !controller.signal.aborted
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        if (!controller.signal.aborted) {
+          return await ai.models.generateContent(requestParams);
+        }
+      }
+      throw err;
+    }
+  }
+
+  try {
+    const response = await callGeminiWithTransientRetry();
 
     const rawText = response.text?.trim();
     if (!rawText) {
@@ -253,6 +272,10 @@ export async function POST(request: Request) {
     }
 
     if (error instanceof ApiError) {
+      console.error(
+        `[/api/analyze] Gemini ApiError (status ${error.status}):`,
+        error.message,
+      );
       if (error.status === 429) {
         return errorResponse(
           429,

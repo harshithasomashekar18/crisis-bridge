@@ -45,3 +45,15 @@ All entries reflect verified work actually performed in the repository.
   - `Header.tsx`, `SampleScenarios.tsx`, `IntakePanel.tsx` (bilingual toggle, image upload <= 5 MB with preview, live `MediaRecorder` voice recording + audio upload <= 10 MB, loading & retry states), `AnalysisDashboard.tsx`, `EpistemicCards.tsx` (4-way fact/observation/inference/unknown separation), `ActionPlanner.tsx` (checkable priority-ordered checklist with safety warnings), `VerifiedResourcesPanel.tsx` (official `.gov.in` helplines), `ReportModalOrExport.tsx` (brief preview modal, clipboard copy, `.txt` download), and `CrisisBridgeApp.tsx` with persistent 112 safety disclaimer footer.
 - Wired `app/page.tsx` and updated `app/globals.css` for crisp light-mode slate/white/navy styling and print layout.
 - Verified TypeScript (`npx tsc --noEmit`) and ESLint (`npm run lint`) both passed with exit code 0 (0 errors, 0 warnings).
+
+### Milestone 5 — Live End-to-End Verification (`DONE`)
+- Started `next dev` and verified `GET http://localhost:3000` returned HTTP `200` with `"LIFEBridge AI"` rendered cleanly.
+- Identified and fixed `BUG-001`: removed `export const runtime = "nodejs"` from `app/api/analyze/route.ts` due to Next.js `16.5.1` `cacheComponents: true` incompatibility.
+- Identified and fixed `BUG-002`: updated `DEFAULT_GEMINI_MODEL` from `gemini-2.5-flash` (`404 NOT_FOUND` for new users) to `gemini-3.5-flash-lite` and added one automatic 900ms retry for transient `503` high-demand errors.
+- Verified live `POST http://localhost:3000/api/analyze` against the real `GEMINI_API_KEY` for both the English flood scenario (`HTTP 200`, `Flood / Natural Disaster`, `CRITICAL`, resources `112`, `1078`, `1070`, `108`, `101`) and Hindi medical scenario (`HTTP 200`, `Medical Emergency`, `CRITICAL`, Devanagari Hindi output, resources `108`, `112`).
+- Logged fixes and observed timings in `docs/BUG_TRACKER.md` and `docs/TESTING_REPORT.md`.
+
+### Milestone 5B — Location & Map Intelligence Panel (`DONE`)
+- Created `components/LocationMapPanel.tsx` obeying `docs/AI_SAFETY_RULES.md` (zero fabricated coordinates/GPS pins/responder tracking).
+- Displays `USER-REPORTED LOCATION (UNVERIFIED BY GPS)` or `CONFIRMED LOCATION`, a zero-key text-query map preview, OpenStreetMap search link, and Google Maps shortcuts for the location, nearest hospitals, and nearest police station when `extractedLocation` is present; displays `Location Unknown / Not Provided` when missing.
+- Integrated `LocationMapPanel` into `components/AnalysisDashboard.tsx` and updated `docs/DECISIONS_LOG.md` (`DEC-007`), `docs/AI_SAFETY_RULES.md`, and `docs/TASK_TRACKER.md`.

@@ -20,6 +20,7 @@ Tasks are prioritized according to the judging rubric:
 | T-007 | Build verified Indian official emergency registry & deterministic matcher | **DONE** | Milestone 3 (`lib/verified-resources.ts`) |
 | T-008 | Implement server-side Gemini multimodal triage API & JSON validation | **DONE** | Milestone 3 (`app/api/analyze/route.ts`, `lib/crisis-validation.ts`) |
 | T-009 | Build core LIFEBridge AI intake & structured brief UI | **DONE** | Milestone 4 (`components/`, `lib/sample-scenarios.ts`, `lib/ui-copy.ts`, `app/page.tsx`) |
+| T-010 | Add safety-compliant Location & Map Intelligence Panel | **DONE** | `components/LocationMapPanel.tsx` integrated in `AnalysisDashboard.tsx` (zero fabricated GPS) |
 
 ## MEDIUM Priority — Security & Efficiency
 
@@ -37,5 +38,6 @@ Tasks are prioritized according to the judging rubric:
 | --- | --- | --- | --- |
 | T-201 | Add unit/integration tests for parser, validation, and safety rules | **PLANNED** | To be logged in `docs/TESTING_REPORT.md` |
 | T-202 | Audit keyboard navigation, ARIA labels, and contrast ratios | **PLANNED** | Verify WCAG AA compliance once UI is built |
-| T-203 | Run `npx tsc --noEmit` and `npm run lint` verification | **DONE** | Both passed with exit code 0 after Milestone 4 UI implementation |
-| T-204 | Run `npm run build` verification | **PLANNED** | After frontend UI implementation |
+| T-203 | Run `npx tsc --noEmit` and `npm run lint` verification | **DONE** | Re-verified after Milestone 5 route fixes |
+| T-204 | Run live end-to-end `next dev` + English & Hindi `/api/analyze` verification | **DONE** | Milestone 5 (`HTTP 200` for both scenarios) |
+| T-205 | Run `npm run build` verification | **PLANNED** | Final production build check |

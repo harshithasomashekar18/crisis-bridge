@@ -32,7 +32,8 @@ export interface UiCopy {
   disclaimerText: string;
 }
 
-export const UI_COPY: Record<PreferredLanguage, UiCopy> = {
+const BASE_UI_COPY: Record<"en" | "hi" | "kn", UiCopy> = {
+
   en: {
     headerSubtitle: "Turning Real-World Crises into Action",
     officialBadge: "112 Emergency Dispatch",
@@ -107,4 +108,51 @@ export const UI_COPY: Record<PreferredLanguage, UiCopy> = {
     disclaimerText:
       "LIFEBridge AI assists emergency coordination and does not replace official emergency responders. In immediate danger, call 112.",
   },
+    kn: {
+    headerSubtitle: "ನೈಜ ಬಿಕ್ಕಟ್ಟುಗಳನ್ನು ಸುರಕ್ಷಿತ ಕ್ರಮವಾಗಿ ಬದಲಾಯಿಸುವುದು",
+    officialBadge: "112 ತುರ್ತು ಸೇವೆ",
+    sampleSectionTitle: "ಮಾದರಿ ಬಿಕ್ಕಟ್ಟು ಸನ್ನಿವೇಶಗಳು (Sample Scenarios)",
+    sampleSectionSubtitle:
+      "ಫಾರ್ಮ್ ತುಂಬಲು ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ನೇರ Gemini AI ವಿಶ್ಲೇಷಣೆ ನಡೆಸಿ.",
+    sampleTag: "SAMPLE SCENARIO",
+    sampleLoadedBanner:
+      "SAMPLE SCENARIO LOADED — ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನೈಜ Gemini AI ವಿಶ್ಲೇಷಣೆಗೆ ಸಲ್ಲಿಸಿ.",
+    clearSample: "ಲೇಬಲ್ ತೆಗೆದುಹಾಕಿ",
+    intakeTitle: "ಬಿಕ್ಕಟ್ಟು ವರದಿ ದಾಖಲಾತಿ",
+    intakeSubtitle:
+      "ಚದುರಿದ ಸಂದೇಶಗಳು, ಸಾಕ್ಷಿಗಳ ಟಿಪ್ಪಣಿಗಳು, ಫೋಟೋಗಳು ಅಥವಾ ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ.",
+    languageLabel: "ಫಲಿತಾಂಶದ ಭಾಷೆ",
+    descriptionLabel: "ಘಟನೆಯ ವಿವರ",
+    descriptionPlaceholder:
+      "ಸಂದೇಶಗಳು, ಕರೆ ಟಿಪ್ಪಣಿಗಳು, ಸ್ಥಳದ ಗುರುತುಗಳು ಅಥವಾ ಅಪಾಯದ ವಿವರಗಳನ್ನು ಬರೆಯಿರಿ...",
+    imageUploadLabel: "ಫೋಟೋ / ಸ್ಕ್ರೀನ್‌ಶಾಟ್ (ಐಚ್ಛಿಕ)",
+    imageUploadHint: "JPG, PNG, WEBP, GIF, HEIC ಗರಿಷ್ಠ 5 MB",
+    removeImage: "ಫೋಟೋ ತೆಗೆದುಹಾಕಿ",
+    audioSectionLabel: "ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್ / ಆಡಿಯೋ (ಐಚ್ಛಿಕ)",
+    recordAudio: "ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+    stopRecording: "ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ",
+    uploadAudio: "ಆಡಿಯೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    clearAudio: "ಆಡಿಯೋ ತೆಗೆದುಹಾಕಿ",
+    audioHint: "ಮೈಕ್ರೊಫೋನ್ ಮೂಲಕ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಅಥವಾ MP3, WAV, WEBM, OGG, M4A (ಗರಿಷ್ಠ 10 MB) ಆಯ್ಕೆಮಾಡಿ",
+    analyzeButton: "ವರದಿಯನ್ನು ವಿಶ್ಲೇಷಿಸಿ",
+    analyzingButton: "ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...",
+    clearAllButton: "ಫಾರ್ಮ್ ತೆರವುಗೊಳಿಸಿ",
+    loadingBanner: "Gemini AI ಮೂಲಕ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...",
+    retryButton: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    emptyDashboardTitle: "ತುರ್ತು ವಿಶ್ಲೇಷಣೆಗೆ ಸಿದ್ಧವಾಗಿದೆ",
+    emptyDashboardBody:
+      "ದೃಢೀಕೃತ ಭಾರತೀಯ ತುರ್ತು ಸಹಾಯವಾಣಿಗಳು ಮತ್ತು ಸ್ಪಷ್ಟ ಕ್ರಮಗಳ ವರದಿ ಪಡೆಯಲು ಪಠ್ಯ, ಫೋಟೋ ಅಥವಾ ಆಡಿಯೋ ಸಲ್ಲಿಸಿ.",
+    disclaimerText:
+      "LIFEBridge AI ತುರ್ತು ಸಮನ್ವಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಮತ್ತು ಅಧಿಕೃತ ತುರ್ತು ಸೇವೆಗಳಿಗೆ ಪರ್ಯಾಯವಲ್ಲ. ತಕ್ಷಣದ ಅಪಾಯದಲ್ಲಿದ್ದರೆ 112 ಗೆ ಕರೆ ಮಾಡಿ.",
+  },
 };
+
+export const UI_COPY: Record<PreferredLanguage, UiCopy> = {
+  auto: BASE_UI_COPY.en,
+  en: BASE_UI_COPY.en,
+  hi: BASE_UI_COPY.hi,
+  kn: BASE_UI_COPY.kn,
+  ta: BASE_UI_COPY.en,
+  te: BASE_UI_COPY.en,
+};
+

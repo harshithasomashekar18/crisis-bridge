@@ -15,7 +15,7 @@ import type {
 } from "@/types/crisis";
 
 export function CrisisBridgeApp() {
-  const [language, setLanguage] = useState<PreferredLanguage>("en");
+  const [language, setLanguage] = useState<PreferredLanguage>("auto");
   const [description, setDescription] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [audioFile, setAudioFile] = useState<File | null>(null);

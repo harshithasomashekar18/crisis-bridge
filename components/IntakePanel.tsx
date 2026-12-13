@@ -324,35 +324,34 @@ export function IntakePanel({
             <Languages className="h-3.5 w-3.5" aria-hidden="true" />
             {copy.languageLabel}
           </span>
-          <div
+                    <div
             role="group"
             aria-label={copy.languageLabel}
-            className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5"
+            className="flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1"
           >
-            <button
-              type="button"
-              onClick={() => onLanguageChange("en")}
-              aria-pressed={language === "en"}
-              className={`rounded-md px-3 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
-                language === "en"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "text-slate-700 hover:text-slate-950"
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => onLanguageChange("hi")}
-              aria-pressed={language === "hi"}
-              className={`rounded-md px-3 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
-                language === "hi"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "text-slate-700 hover:text-slate-950"
-              }`}
-            >
-              हिंदी
-            </button>
+            {[
+              { code: "auto", label: "Auto (Match Input)" },
+              { code: "en", label: "English" },
+              { code: "hi", label: "हिंदी" },
+              { code: "kn", label: "ಕನ್ನಡ" },
+              { code: "ta", label: "தமிழ்" },
+              { code: "te", label: "తెలుగు" },
+            ].map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                disabled={isAnalyzing}
+                onClick={() => onLanguageChange(opt.code as PreferredLanguage)}
+                aria-pressed={language === opt.code}
+                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-50 ${
+                  language === opt.code
+                    ? "bg-slate-900 text-white shadow-xs"
+                    : "text-slate-700 hover:bg-white/70 hover:text-slate-950"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         </div>
       </div>

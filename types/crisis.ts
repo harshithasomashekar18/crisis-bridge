@@ -27,9 +27,10 @@ export const ACTION_PRIORITIES = [
 
 export type ActionPriority = (typeof ACTION_PRIORITIES)[number];
 
-export const SUPPORTED_LANGUAGES = ["en", "hi"] as const;
+export const SUPPORTED_LANGUAGES = ["auto", "en", "hi", "kn", "ta", "te"] as const;
 
 export type PreferredLanguage = (typeof SUPPORTED_LANGUAGES)[number];
+
 
 export type MediaInputType = "text" | "image" | "audio";
 

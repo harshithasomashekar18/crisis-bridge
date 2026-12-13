@@ -1,0 +1,39 @@
+# Task Tracker
+
+Tasks are prioritized according to the judging rubric:
+- **HIGH:** Code Quality & Problem Statement Alignment
+- **MEDIUM:** Security & Efficiency
+- **LOW:** Testing & Accessibility
+
+---
+
+## HIGH Priority — Code Quality & Problem Statement Alignment
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| T-001 | Initialize Git repository, `main` branch, and GitHub `origin` remote | **DONE** | Completed in Milestone 1 (2026-12-13) |
+| T-002 | Create `docs/` (11 files) and initial `README.md` | **DONE** | Milestone 2A |
+| T-003 | Scaffold Next.js App Router + TypeScript + Tailwind CSS + ESLint | **DONE** | Next.js `16.5.1` scaffolded in Milestone 2A |
+| T-004 | Install `@google/genai` and `lucide-react` | **DONE** | Installed `@google/genai` `^3.9.0` and `lucide-react` `^1.91.0` |
+| T-005 | Update branding to "LIFEBridge AI: Turning Real-World Crises into Action" | **DONE** | Milestone 2B (`README.md`, `app/layout.tsx`, `docs/`) |
+| T-006 | Define strict crisis-triage TypeScript types separating fact categories | **PLANNED** | User-Reported vs AI-Extracted vs AI Inferences vs Verified External Info vs Unknown |
+| T-007 | Implement server-side Gemini triage prompt & structured JSON parsing | **PLANNED** | Must enforce `docs/AI_SAFETY_RULES.md` |
+| T-008 | Build core LIFEBridge AI intake & structured brief UI | **PLANNED** | Deferred until Milestone 3+ |
+
+## MEDIUM Priority — Security & Efficiency
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| T-101 | Verify `.gitignore` excludes `.env`, `.env.local`, `node_modules`, `.next` | **DONE** | Covered by `/node_modules`, `/.next/`, `.env*` (with `!.env.example`) |
+| T-102 | Configure `.env.local` (ignored) and `.env.example` (template) & push safe files | **DONE** | Milestone 2B |
+| T-103 | Enforce server-side-only `GEMINI_API_KEY` handling & input validation | **PLANNED** | Reject oversized/empty inputs; sanitize errors |
+| T-104 | Add rate-limiting / abuse protection & bounded output tokens | **PLANNED** | Keep API calls fast and predictable |
+| T-105 | Keep dependency footprint minimal (< 10 MB repo target) | **IN PROGRESS** | Only core Next.js, `@google/genai`, `lucide-react` |
+
+## LOW Priority — Testing & Accessibility
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| T-201 | Add unit/integration tests for parser, validation, and safety rules | **PLANNED** | To be logged in `docs/TESTING_REPORT.md` |
+| T-202 | Audit keyboard navigation, ARIA labels, and contrast ratios | **PLANNED** | Verify WCAG AA compliance once UI is built |
+| T-203 | Run `npm run lint` and `npm run build` verification | **PLANNED** | After initial implementation |
